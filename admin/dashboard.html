@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | VKnow Scholarships Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-950 text-white min-h-screen">
+
+  <div class="flex min-h-screen">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-slate-900 border-r border-slate-800 p-6 hidden md:block">
+      <h1 class="text-xl font-bold text-blue-400">VKnow Admin</h1>
+      <p class="text-xs text-slate-400 mt-1">Scholarships Hub</p>
+
+      <nav class="mt-10 space-y-3">
+        <a href="dashboard.html"
+           class="block bg-blue-600 rounded-lg px-4 py-3">
+          <span>📊</span> Dashboard
+        </a>
+
+        <a href="#scholarships"
+           class="block hover:bg-slate-800 rounded-lg px-4 py-3">
+          🎓 Scholarships
+        </a>
+
+        <a href="#applications"
+           class="block hover:bg-slate-800 rounded-lg px-4 py-3">
+          👨‍🎓 Applications
+        </a>
+
+        <a href="#payments"
+           class="block hover:bg-slate-800 rounded-lg px-4 py-3">
+          💳 Payments
+        </a>
+      </nav>
+
+      <div class="mt-10 border-t border-slate-700 pt-5">
+        <a href="/" class="text-sm text-slate-400 hover:text-white">
+          ← Visit Website
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-5 md:p-10">
+
+      <header class="flex flex-wrap justify-between items-center gap-4">
+        <div>
+          <h2 class="text-3xl font-bold">Dashboard</h2>
+          <p class="text-slate-400 mt-2">
+            Welcome to VKnow Scholarships Hub administration.
+          </p>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-700 rounded-xl px-4 py-3">
+          <p class="text-xs text-slate-400">Logged in as</p>
+          <p id="adminEmail" class="text-sm font-semibold mt-1">
+            Checking session...
+          </p>
+        </div>
+      </header>
+
+      <!-- Overview -->
+      <section class="mt-10">
+        <h3 class="text-xl font-semibold mb-5">Overview</h3>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-6">
+            <p class="text-slate-400 text-sm">Total Scholarships</p>
+            <h4 class="text-3xl font-bold mt-3">—</h4>
+            <p class="text-xs text-slate-500 mt-2">Awaiting database integration</p>
+          </div>
+
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-6">
+            <p class="text-slate-400 text-sm">Published Scholarships</p>
+            <h4 class="text-3xl font-bold mt-3">—</h4>
+            <p class="text-xs text-slate-500 mt-2">Awaiting database integration</p>
+          </div>
+
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-6">
+            <p class="text-slate-400 text-sm">Student Applications</p>
+            <h4 class="text-3xl font-bold mt-3">—</h4>
+            <p class="text-xs text-slate-500 mt-2">Awaiting application module</p>
+          </div>
+
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-6">
+            <p class="text-slate-400 text-sm">Payment Records</p>
+            <h4 class="text-3xl font-bold mt-3">—</h4>
+            <p class="text-xs text-slate-500 mt-2">Awaiting payment module</p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Management Sections -->
+      <section class="mt-12">
+        <h3 class="text-xl font-semibold mb-5">Management</h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+          <div id="scholarships"
+               class="bg-slate-900 border border-slate-800 rounded-xl p-6">
+            <div class="text-3xl">🎓</div>
+            <h4 class="font-semibold text-lg mt-4">
+              Scholarship Management
+            </h4>
+            <p class="text-sm text-slate-400 mt-2">
+              Add, edit, publish and manage scholarship schemes.
+            </p>
+            <p class="text-xs text-blue-400 mt-4">
+              Coming next
+            </p>
+          </div>
+
+          <div id="applications"
+               class="bg-slate-900 border border-slate-800 rounded-xl p-6">
+            <div class="text-3xl">👨‍🎓</div>
+            <h4 class="font-semibold text-lg mt-4">
+              Student Applications
+            </h4>
+            <p class="text-sm text-slate-400 mt-2">
+              View and manage student application records.
+            </p>
+            <p class="text-xs text-blue-400 mt-4">
+              Coming soon
+            </p>
+          </div>
+
+          <div id="payments"
+               class="bg-slate-900 border border-slate-800 rounded-xl p-6">
+            <div class="text-3xl">💳</div>
+            <h4 class="font-semibold text-lg mt-4">
+              Payment Management
+            </h4>
+            <p class="text-sm text-slate-400 mt-2">
+              Review payment records and payment status.
+            </p>
+            <p class="text-xs text-blue-400 mt-4">
+              Coming soon
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      <footer class="mt-16 border-t border-slate-800 pt-6 text-center">
+        <p class="text-sm text-slate-500">
+          © 2026 VKnow Scholarships Hub · Admin Panel
+        </p>
+      </footer>
+
+    </main>
+  </div>
+
+  <script>
+    async function verifyAdmin() {
+      try {
+        const response = await fetch("/api/auth/me", {
+          credentials: "same-origin"
+        });
+
+        if (!response.ok) {
+          window.location.replace("/admin/");
+          return;
+        }
+
+        const data = await response.json();
+
+        if (!data.success || !data.loggedIn) {
+          window.location.replace("/admin/");
+          return;
+        }
+
+        document.getElementById("adminEmail").textContent =
+          data.admin.email;
+
+      } catch (error) {
+        document.body.innerHTML =
+          "<div style='color:white;padding:40px'>Unable to verify admin session. Please try again.</div>";
+      }
+    }
+
+    verifyAdmin();
+  </script>
+
+</body>
+</html>
