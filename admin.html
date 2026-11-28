@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login | VKnow Scholarships Hub</title>
+
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen bg-slate-950 text-white flex items-center justify-center p-5">
+
+  <main class="w-full max-w-md bg-slate-900 border border-slate-700 rounded-2xl p-8 shadow-2xl">
+
+    <div class="text-center mb-8">
+      <div class="text-4xl mb-3">🎓</div>
+      <h1 class="text-2xl font-bold">VKnow Scholarships Hub</h1>
+      <p class="text-slate-400 mt-2">Administrator Login</p>
+    </div>
+
+    <div class="bg-slate-800 rounded-xl p-5 text-center mb-6">
+      <h2 class="text-lg font-semibold mb-2">Welcome, Administrator!</h2>
+      <p class="text-sm text-slate-400">
+        Sign in using your authorized Google account.
+      </p>
+    </div>
+
+    <div id="googleButton" class="flex justify-center"></div>
+
+    <p id="message" class="text-center text-sm mt-5 text-slate-400">
+      Please sign in to continue.
+    </p>
+
+    <div id="successPanel" class="hidden mt-6 text-center">
+      <p class="text-green-400 font-semibold mb-3">
+        Google authentication successful!
+      </p>
+      <p id="adminEmail" class="text-sm text-slate-300"></p>
+      <p class="text-xs text-slate-400 mt-3">
+        Your administrator session is active.
+      </p>
+    </div>
+
+    <div class="border-t border-slate-700 mt-8 pt-5 text-center">
+      <a href="/" class="text-sm text-blue-400 hover:underline">
+        ← Back to VKnow
+      </a>
+      <p class="text-xs text-slate-500 mt-4">
+        Authorized administrators only.
+      </p>
+    </div>
+
+  </main>
+
+  <script>
+    const GOOGLE_CLIENT_ID = "988469212509-6nksdr9c2rgm8ji2bp3i5krsoeru3upo.apps.googleusercontent.com";
+
+    const message = document.getElementById("message");
+    const googleButton = document.getElementById("googleButton");
+    const successPanel = document.getElementById("successPanel");
+
+    function showMessage(text, color = "text-slate-400") {
+      message.textContent = text;
+      message.className = `text-center text-sm mt-5 ${color}`;
+    }
+
+    async function handleGoogleLogin(response) {
+      showMessage("Verifying your Google account...");
+
+      try {
+        const result = await fetch("/api/auth/google", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          credentials: "same-origin",
+          body: JSON.stringify({
+            credential: response.credential
+          })
+        });
+
+        const data = await result.json();
+
+        if (!result.ok || !data.success) {
+          throw new Error(data.message || "Login failed");
+        }
+
+        showMessage("Login successful!", "text-green-400");
+
+        document.getElementById("adminEmail").textContent =
+          data.admin.email;
+
+        successPanel.classList.remove("hidden");
+        googleButton.classList.add("hidden");
+
+      } catch (error) {
+        showMessage(
+          error.message || "Something went wrong. Please try again.",
+          "text-red-400"
+        );
+      }
+    }
+
+    async function checkExistingSession() {
+      try {
+        const response = await fetch("/api/auth/me", {
+          credentials: "same-origin"
+        });
+
+        if (!response.ok) return;
+
+        const data = await response.json();
+
+        if (data.success && data.loggedIn) {
+          document.getElementById("adminEmail").textContent =
+            data.admin.email;
+
+          successPanel.classList.remove("hidden");
+          googleButton.classList.add("hidden");
+          showMessage("You are already logged in.", "text-green-400");
+        }
+      } catch (error) {
+        console.error("Session check failed:", error);
+      }
+    }
+
+    function initializeGoogleLogin() {
+      if (!window.google || !window.google.accounts) {
+        showMessage("Google Sign-In is loading. Please wait...");
+        setTimeout(initializeGoogleLogin, 500);
+        return;
+      }
+
+      if (
+        GOOGLE_CLIENT_ID ===
+        "PASTE_YOUR_GOOGLE_CLIENT_ID_HERE"
+      ) {
+        showMessage("Google Client ID needs to be configured.", "text-red-400");
+        return;
+      }
+
+      google.accounts.id.initialize({
+        client_id: GOOGLE_CLIENT_ID,
+        callback: handleGoogleLogin
+      });
+
+      google.accounts.id.renderButton(
+        googleButton,
+        {
+          theme: "outline",
+          size: "large",
+          shape: "pill",
+          text: "signin_with",
+          width: 280
+        }
+      );
+
+      checkExistingSession();
+    }
+
+    window.addEventListener("load", initializeGoogleLogin);
+  </script>
+
+</body>
+</html>
