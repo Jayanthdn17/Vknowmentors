@@ -179,6 +179,44 @@ const CONFIG = {
 
 let scholarships = [];
 let cart = [];
+  async function loadPublishedScholarships() {
+  try {
+    const response = await fetch("/api/public/scholarships");
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error("Unable to load scholarships");
+    }
+
+    scholarships = (data.scholarships || []).map(item => ({
+      id: item._id,
+      code: "VKH-" + item._id.slice(-6).toUpperCase(),
+      tag: "Scholarship",
+      title: item.title,
+      provider: item.provider,
+      description: item.description,
+      amount: item.amount || "Not specified",
+      benefitText: item.amount || "Amount not specified",
+      deadline: item.deadline
+        ? new Date(item.deadline).toLocaleDateString("en-IN")
+        : "Not specified",
+      fee: CONFIG.SINGLE_FILING_FEE,
+      docs: [],
+      url: item.applicationUrl || "",
+      categories: item.categories || [],
+      maxIncome: Number(item.maxIncome || 0) / 100000,
+      minMarks: Number(item.minMarks || 0),
+      special: item.special || "all",
+      note: item.description || ""
+    }));
+
+    renderCatalog();
+    updateCart();
+
+  } catch (error) {
+    console.error("Scholarship loading error:", error);
+  }
+}
 let currentStudent = null;
 let currentReference = "";
 let currentAmount = 0;
