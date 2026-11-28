@@ -3,309 +3,469 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VKnow Scholarships Hub | Karnataka Engineering Aid</title>
+  <title>VKnow Mentors | Scholarships Hub — One Platform. Every KCET Choice.</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='14' fill='%234F46E5'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800' font-size='22'>VK</text></svg>">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-canvas: #F6F7FB;
       --ink-primary: #0B1021;
-      --accent-indigo: #4F46E5;
-      --accent-violet: #7C3AED;
     }
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-canvas);
       color: var(--ink-primary);
+      overflow-x: hidden;
     }
-    .schol-card {
-      transition: transform 200ms ease, box-shadow 200ms ease;
-    }
-    .schol-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.1);
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
     }
     .tabular-nums {
       font-variant-numeric: tabular-nums;
     }
+    .ambient-mesh {
+      background-image:
+        radial-gradient(at 10% 0%, rgba(79, 70, 229, 0.12) 0px, transparent 48%),
+        radial-gradient(at 90% 8%, rgba(139, 92, 246, 0.12) 0px, transparent 45%),
+        radial-gradient(at 50% 100%, rgba(16, 185, 129, 0.07) 0px, transparent 50%);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .schol-card {
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, border-color 220ms ease;
+    }
+    .schol-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 36px -14px rgba(15, 23, 42, 0.12);
+      border-color: rgba(99, 102, 241, 0.45);
+    }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-indigo-100 selection:text-indigo-900">
+<body class="min-h-screen ambient-mesh antialiased selection:bg-indigo-600 selection:text-white">
 
-  <!-- Top Navbar: Focused on www.vknow.cloud -->
-  <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-sm">
-    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+  <!-- Unified Team Top Navigation Bar (Matches vknow.cloud) -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/75 bg-white/80 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
       <div class="flex items-center gap-3">
-        <!-- Small Brand Icon/Logo placeholder -->
-        <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white font-extrabold text-sm shadow-sm">
-          V<span class="text-emerald-300">S</span>
-        </div>
+        <!-- Custom SVG Emblem -->
+        <svg class="h-11 w-11 shrink-0 drop-shadow-sm" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="vkGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#4F46E5"/>
+              <stop offset="60%" stop-color="#6366F1"/>
+              <stop offset="100%" stop-color="#8B5CF6"/>
+            </linearGradient>
+            <linearGradient id="accentGrad" x1="24" y1="10" x2="38" y2="24" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#34D399"/>
+              <stop offset="100%" stop-color="#10B981"/>
+            </linearGradient>
+          </defs>
+          <rect width="48" height="48" rx="14" fill="url(#vkGrad)"/>
+          <rect x="0.75" y="0.75" width="46.5" height="46.5" rx="13.25" stroke="white" stroke-opacity="0.22" stroke-width="1.5"/>
+          <path d="M12.5 16.5L19.5 32.5L26.5 16.5" stroke="white" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M27.5 24.5L35 16.5M35 16.5H29.5M35 16.5V22" stroke="url(#accentGrad)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M27.5 24.5L35 32.5" stroke="white" stroke-width="3.4" stroke-linecap="round"/>
+        </svg>
+
         <div>
-          <div class="flex items-center gap-1.5">
-            <span class="text-base font-extrabold tracking-tight text-slate-950">VKnow Scholarships Hub</span>
-            <span class="rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-700 border border-emerald-200">
-              www.vknow.cloud
+          <div class="flex items-center gap-2">
+            <span class="text-lg font-extrabold tracking-tight text-slate-950">VKnow Mentors</span>
+            <span class="rounded-full border border-indigo-200/80 bg-indigo-50/90 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700">
+              ವಿನೋ ಮೆಂಟರ್ಸ್
             </span>
           </div>
-          <p class="text-xs text-slate-500">Dedicated Karnataka Engineering Aid Portal</p>
+          <p class="text-xs font-medium text-slate-500">One Platform. Every KCET Choice.</p>
         </div>
       </div>
-      <div class="text-xs font-medium text-slate-600">
-        Part of the VKnow Mentors Ecosystem
-      </div>
+
+      <!-- Unified Cross-Subdomain Navigation -->
+      <nav class="flex items-center gap-1 rounded-2xl border border-slate-200/80 bg-slate-100/80 p-1">
+        <a href="https://vknow.cloud"
+          class="rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-950 transition">
+          Option Entry ↗
+        </a>
+        <button id="tab-matcher" onclick="switchTab('matcher')"
+          class="rounded-xl bg-white px-3.5 py-2 text-xs sm:text-sm font-bold text-indigo-600 shadow-xs transition">
+          Scholarships Hub
+        </button>
+        <button id="tab-checklist" onclick="switchTab('checklist')"
+          class="rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-950 transition">
+          Docs & Deadlines
+        </button>
+      </nav>
     </div>
   </header>
 
-  <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-    <!-- Hero Section: Clear Value Proposition -->
-    <section class="mb-8 rounded-3xl bg-gradient-to-br from-indigo-600 via-violet-600 to-purple-700 p-6 text-white shadow-lg sm:p-10">
-      <div class="flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
-        <div>
-          <span class="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-1.5 text-xs font-semibold backdrop-blur-xs text-indigo-100">
-            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-            KCET, COMEDK, & Private Grants
-          </span>
-          <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-            Unlock Your Engineering Dream
+  <!-- VIEW 1: SCHOLARSHIPS HUB & SMART MATCHER -->
+  <main id="view-matcher" class="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+    <!-- Matching Dark Slate Hero Showcase -->
+    <section class="relative mb-6 overflow-hidden rounded-3xl border border-slate-900/10 bg-slate-950 p-6 text-white shadow-xl sm:p-8">
+      <div class="pointer-events-none absolute -top-24 -right-20 h-72 w-72 rounded-full bg-indigo-500/25 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-violet-500/20 blur-3xl"></div>
+
+      <div class="relative flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold text-indigo-200 backdrop-blur-xs">
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+            SNQ Waivers • SSP Post-Matric • Vidyasiri • Private Grants
+          </div>
+          <h1 class="mt-3.5 text-2xl font-extrabold tracking-tight sm:text-4xl">
+            VKnow Scholarships <span class="text-indigo-400">|</span> <span class="bg-gradient-to-r from-white via-indigo-100 to-violet-200 bg-clip-text text-transparent">Every Rupee Saved.</span>
           </h1>
-          <p class="mt-2 max-w-xl text-sm text-indigo-100 sm:text-base">
-            Stop worrying about fees. Use our Smart Matcher to find every tuition waiver, government scheme, and private scholarship you qualify for in Karnataka.
+          <p class="mt-2 text-sm leading-relaxed text-slate-300 sm:text-base">
+            Enter your category, family income, and 2nd PUC percentage to unlock every Karnataka and national engineering scholarship you qualify for.
           </p>
+        </div>
+
+        <!-- Quick Profile Presets -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mr-1 text-xs font-semibold text-slate-400">Quick Test:</span>
+          <button onclick="applyPreset('GM', 700000, 98, 'Any')" class="rounded-xl border border-indigo-400/40 bg-indigo-500/25 px-3 py-1.5 text-xs font-bold text-indigo-200 hover:bg-indigo-500/35 transition">
+            GM + SNQ (<8L)
+          </button>
+          <button onclick="applyPreset('2A', 200000, 88, 'Any')" class="rounded-xl border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-bold text-white hover:bg-white/20 transition">
+            2A + SSP (<2.5L)
+          </button>
+          <button onclick="applyPreset('SC', 220000, 82, 'Any')" class="rounded-xl border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-bold text-white hover:bg-white/20 transition">
+            SC/ST Full Aid
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Telemetry Bar (Mirrors Option Entry Telemetry) -->
+      <div class="relative mt-6 grid grid-cols-2 gap-3 border-t border-white/10 pt-5 sm:grid-cols-4">
+        <div class="rounded-2xl bg-white/5 px-4 py-3">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Matched Schemes</p>
+          <p id="stat-count" class="mt-0.5 text-xl font-extrabold tabular-nums text-white">0</p>
+        </div>
+        <div class="rounded-2xl bg-white/5 px-4 py-3">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-emerald-300">Max Potential Aid</p>
+          <p id="stat-max-aid" class="mt-0.5 text-xl font-extrabold tabular-nums text-emerald-300">₹0</p>
+        </div>
+        <div class="rounded-2xl bg-white/5 px-4 py-3">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-indigo-300">SNQ Waiver (<8L)</p>
+          <p id="stat-snq" class="mt-0.5 text-xl font-extrabold text-indigo-300">Eligible</p>
+        </div>
+        <div class="rounded-2xl bg-white/5 px-4 py-3">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-amber-300">SSP / Vidyasiri</p>
+          <p id="stat-ssp" class="mt-0.5 text-xl font-extrabold text-amber-300">Check Income</p>
         </div>
       </div>
     </section>
 
-    <!-- The Core Scholarship Matcher -->
-    <section class="mb-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-      <h2 class="text-lg font-bold text-slate-950">Your Scholarship Matcher</h2>
-      <p class="mt-1 text-sm text-slate-600">Complete these 3 fields to see instantly matched aid programs.</p>
-
-      <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-3">
-        <!-- Category Input -->
+    <!-- Glassmorphic Filter Control Bar -->
+    <section class="glass-card mb-6 rounded-2xl border border-slate-200/80 p-4 shadow-sm sm:p-5">
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <label for="schol-cat" class="block mb-1.5 text-xs font-semibold uppercase tracking-wider text-slate-500">Reservation Category</label>
+          <label class="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-slate-500">Reservation Category</label>
           <select id="schol-cat" onchange="renderScholarships()"
-            class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-950 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100">
+            class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-bold text-slate-900 outline-none transition focus:border-indigo-600 focus:ring-4 focus:ring-indigo-600/10">
             <option value="GM">GM (General Merit)</option>
             <option value="2A">Category 2A</option>
             <option value="3A">Category 3A</option>
             <option value="3B">Category 3B</option>
+            <option value="Cat1">Category 1</option>
             <option value="SC">Category SC</option>
             <option value="ST">Category ST</option>
-            <option value="Cat1">Category 1</option>
           </select>
         </div>
 
-        <!-- Income Input -->
         <div>
-          <label for="schol-income" class="block mb-1.5 text-xs font-semibold uppercase tracking-wider text-slate-500">Annual Family Income (₹)</label>
+          <label class="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-slate-500">Annual Family Income</label>
           <select id="schol-income" onchange="renderScholarships()"
-            class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-950 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100">
+            class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-bold text-slate-900 outline-none transition focus:border-indigo-600 focus:ring-4 focus:ring-indigo-600/10">
             <option value="150000">Below ₹2.5 Lakhs</option>
             <option value="350000">₹2.5 Lakhs – ₹4 Lakhs</option>
-            <option value="700000" selected>₹4 Lakhs – ₹8 Lakhs (SNQ Eligible)</option>
+            <option value="700000" selected>₹4 Lakhs – ₹8 Lakhs (SNQ Limit)</option>
             <option value="1200000">Above ₹8 Lakhs</option>
           </select>
         </div>
 
-        <!-- Marks Input -->
         <div>
-          <label for="schol-marks" class="block mb-1.5 text-xs font-semibold uppercase tracking-wider text-slate-500">2nd PUC / 12th Percentage (%)</label>
-          <input id="schol-marks" type="number" value="92" min="0" max="100" oninput="renderScholarships()"
-            class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-base font-extrabold tabular-nums text-slate-950 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100" />
+          <label class="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-slate-500">2nd PUC / 12th Marks (%)</label>
+          <input id="schol-marks" type="number" value="98" min="0" max="100" oninput="renderScholarships()"
+            class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-base font-extrabold tabular-nums text-slate-950 outline-none transition focus:border-indigo-600 focus:ring-4 focus:ring-indigo-600/10" />
+        </div>
+
+        <div>
+          <label class="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-slate-500">Gender / Special Filter</label>
+          <select id="schol-gender" onchange="renderScholarships()"
+            class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-bold text-slate-900 outline-none transition focus:border-indigo-600 focus:ring-4 focus:ring-indigo-600/10">
+            <option value="Any">All Students</option>
+            <option value="Female">Female Students (Includes Pragati)</option>
+            <option value="Minority">Minority Community</option>
+          </select>
         </div>
       </div>
     </section>
 
     <!-- Matched Scholarships Grid -->
-    <div id="scholarship-grid" class="grid grid-cols-1 gap-6 md:grid-cols-2">
-      <!-- Scholarship cards will be inserted here by JavaScript -->
+    <div class="mb-4 flex items-center justify-between px-1">
+      <h2 id="results-heading" class="text-base font-extrabold tracking-tight text-slate-950">Eligible Scholarships</h2>
+      <span class="text-xs font-semibold text-slate-500">Verified Karnataka & AICTE Schemes</span>
     </div>
 
-    <!-- Additional Resources -->
-    <section class="mt-12 rounded-2xl border border-slate-100 bg-slate-50 p-6">
-      <div class="flex items-center gap-3">
-        <div class="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
-          <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-        </div>
-        <div>
-          <h3 class="text-base font-bold text-slate-950">Application Checklist & Guides</h3>
-          <p class="mt-0.5 text-sm text-slate-600">Ensure your Income & Caste certificates are ready. We're building guides for each portal.</p>
-        </div>
-      </div>
-      <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 text-sm font-medium text-slate-700">
-        <a href="#" class="rounded-xl bg-white p-4 text-center shadow-2xs hover:ring-2 hover:ring-emerald-200 transition">Income Certificate</a>
-        <a href="#" class="rounded-xl bg-white p-4 text-center shadow-2xs hover:ring-2 hover:ring-emerald-200 transition">Caste Certificate</a>
-        <a href="#" class="rounded-xl bg-white p-4 text-center shadow-2xs hover:ring-2 hover:ring-emerald-200 transition">SSP Portal Guide</a>
-        <a href="#" class="rounded-xl bg-white p-4 text-center shadow-2xs hover:ring-2 hover:ring-emerald-200 transition">KEA Option Entry</a>
-      </div>
-    </section>
-
-    <!-- VKnow Footer -->
-    <footer class="mt-16 border-t border-slate-200/80 pt-8 text-center text-xs font-medium text-slate-500">
-      <div class="mb-4 flex items-center justify-center gap-3 font-extrabold text-slate-900 text-sm">
-        <div class="flex h-6 w-6 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-600 to-violet-600 text-white font-extrabold text-[9px]">VS</div>
-        VKnow Scholarships Hub
-      </div>
-      Powered by verified data for Karnataka Engineering Aspirants • Built by Jayanth & Samartha
-    </footer>
-
+    <div id="scholarship-grid" class="grid grid-cols-1 gap-5 md:grid-cols-2"></div>
   </main>
 
+  <!-- VIEW 2: DOCUMENT CHECKLIST & APPLICATION TIMELINE -->
+  <main id="view-checklist" class="hidden mx-auto max-w-5xl px-4 py-8 sm:px-6">
+    <h1 class="text-2xl font-extrabold tracking-tight text-slate-950">Essential Documents & Application Timeline</h1>
+    <p class="mt-1 text-sm text-slate-600">Keep these certificates verified before KEA Option Entry and SSP portal windows open.</p>
+
+    <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div class="glass-card rounded-3xl border border-indigo-200/80 p-5 shadow-xs">
+        <span class="rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-extrabold text-indigo-700">Step 1 • Before Option Entry</span>
+        <h3 class="mt-2.5 text-base font-extrabold text-slate-950">Income & Caste Certificate (RD Number)</h3>
+        <p class="mt-1 text-xs leading-relaxed text-slate-600">Ensure your Nadakacheri RD number is valid and linked during KEA document verification to unlock SNQ quota seats.</p>
+      </div>
+      <div class="glass-card rounded-3xl border border-emerald-200/80 p-5 shadow-xs">
+        <span class="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-extrabold text-emerald-700">Step 2 • During Option Entry</span>
+        <h3 class="mt-2.5 text-base font-extrabold text-slate-950">Select SNQ Priority Options First</h3>
+        <p class="mt-1 text-xs leading-relaxed text-slate-600">If family income is under ₹8 Lakhs, place SNQ seats above regular seats on <a href="https://vknow.cloud" class="font-bold text-indigo-600 underline">vknow.cloud</a> to save up to ₹75,000/yr.</p>
+      </div>
+      <div class="glass-card rounded-3xl border border-amber-200/80 p-5 shadow-xs">
+        <span class="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-extrabold text-amber-700">Step 3 • After College Reporting</span>
+        <h3 class="mt-2.5 text-base font-extrabold text-slate-950">SSP & NSP Portal Registration</h3>
+        <p class="mt-1 text-xs leading-relaxed text-slate-600">Keep your College Admission Order, Fee Receipt, Aadhaar-seeded Bank Passbook, and SATS ID ready for SSP/Vidyasiri.</p>
+      </div>
+      <div class="glass-card rounded-3xl border border-violet-200/80 p-5 shadow-xs">
+        <span class="rounded-full bg-violet-50 px-2.5 py-1 text-xs font-extrabold text-violet-700">Step 4 • Private & Corporate Aid</span>
+        <h3 class="mt-2.5 text-base font-extrabold text-slate-950">Sitaram Jindal, FFE & Reliance</h3>
+        <p class="mt-1 text-xs leading-relaxed text-slate-600">Apply to private foundations immediately after receiving your first-semester college bonafide certificate.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Unified VKnow Mentors Footer -->
+  <footer class="mt-14 border-t border-slate-200/80 bg-white/80 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-4 py-6 sm:flex-row sm:items-center sm:px-6">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="text-sm font-extrabold text-slate-950">VKnow Mentors</span>
+          <span class="text-xs font-bold text-indigo-600">ವಿನೋ ಮೆಂಟರ್ಸ್</span>
+        </div>
+        <p class="mt-0.5 text-xs text-slate-500">
+          One Platform. Every KCET Choice. • Built by <strong class="font-semibold text-slate-800">Jayanth D N</strong> & <strong class="font-semibold text-slate-800">Samartha G S</strong>.
+        </p>
+      </div>
+      <div class="flex items-center gap-4 text-xs font-semibold text-slate-600">
+        <a href="https://vknow.cloud" class="hover:text-indigo-600 transition">Option Entry (vknow.cloud)</a>
+        <span>•</span>
+        <span class="text-indigo-600">Scholarships (www.vknow.cloud)</span>
+      </div>
+    </div>
+  </footer>
+
   <script>
-    // SCHOLARSHIP DATASET (Edit this file to add more grants)
     const SCHOLARSHIPS = [
       {
         id: "snq",
+        code: "KEA-SNQ",
         name: "Supernumerary Quota (SNQ) Tuition Waiver",
-        provider: "KEA / Govt. of Karnataka",
+        provider: "KEA / Government of Karnataka",
         amount: "Up to ₹75,000 / yr saved",
-        description: "Waives entire tuition fee. Only ~₹25k University fees remain. Selection during Option Entry.",
-        cats: ["GM", "2A", "3A", "3B", "SC", "ST", "Cat1"], // Everyone eligible if income fits
-        maxIncome: 800000, // 8 Lakhs
-        minMarks: 0, // No minimum % for SNQ
+        numericBenefit: 75000,
+        description: "Waives almost the entire KEA tuition fee across aided & unaided colleges. Selected directly during KCET Option Entry.",
+        cats: ["GM", "2A", "3A", "3B", "Cat1", "SC", "ST"],
+        maxIncome: 800000,
+        minMarks: 0,
+        gender: "Any",
         deadline: "During KCET Option Entry",
-        tag: "Direct Fee Waiver (Most Crucial)"
+        portalUrl: "https://cetonline.karnataka.gov.in/kea/",
+        tag: "Direct Fee Waiver"
       },
       {
         id: "ssp",
+        code: "KA-SSP",
         name: "SSP Post-Matric Scholarship",
-        provider: "State Scholarship Portal (SSP)",
-        amount: "Full Fee + Maintenance Grant",
-        description: "Government reimbursement of tuition and other compulsory fees for eligible categories.",
-        cats: ["2A", "3A", "3B", "SC", "ST", "Cat1"], // GM generally not eligible
-        maxIncome: 250000, // 2.5 Lakhs (for 2A, 3A, 3B, Cat1)
+        provider: "State Scholarship Portal, Karnataka",
+        amount: "Full / Partial Fee Reimbursement",
+        numericBenefit: 65000,
+        description: "Direct fee reimbursement into student bank account for OBC (2A/3A/3B/Cat-1) and SC/ST engineering students.",
+        cats: ["2A", "3A", "3B", "Cat1", "SC", "ST"],
+        maxIncome: 250000,
         minMarks: 50,
-        deadline: "November – January",
-        tag: "Govt. Reimbursement"
+        gender: "Any",
+        deadline: "Nov – Jan (Post Admission)",
+        portalUrl: "https://ssp.postmatric.karnataka.gov.in/",
+        tag: "Most Popular"
       },
       {
         id: "vidyasiri",
-        name: "Vidyasiri (Food & Accommodation)",
-        provider: "Backward Classes Welfare Dept.",
-        amount: "₹15,000 / yr (Direct Benefit Transfer)",
-        description: "Financial support for hostel/PG accommodation for students from backward classes.",
-        cats: ["2A", "3A", "3B", "Cat1"], // Requires OBC status
-        maxIncome: 250000, // 2.5 Lakhs
+        code: "BCWD-VS",
+        name: "Vidyasiri Food & Accommodation Scheme",
+        provider: "Backward Classes Welfare Dept, Karnataka",
+        amount: "₹15,000 / yr (₹1,500/mo × 10 mos)",
+        numericBenefit: 15000,
+        description: "Monthly hostel/PG maintenance allowance for rural & outstation students not staying in government hostels.",
+        cats: ["2A", "3A", "3B", "Cat1"],
+        maxIncome: 250000,
         minMarks: 50,
+        gender: "Any",
         deadline: "December",
-        tag: "Hostel / Living Aid"
+        portalUrl: "https://ssp.postmatric.karnataka.gov.in/",
+        tag: "Hostel / PG Aid"
       },
       {
         id: "jindal",
+        code: "SJF-ENG",
         name: "Sitaram Jindal Foundation Scholarship",
-        provider: "Sitaram Jindal Foundation (Private)",
+        provider: "Sitaram Jindal Foundation (Bengaluru)",
         amount: "₹24,000 – ₹38,400 / yr",
-        description: "Need-merit based scholarship for engineering students. Preference to rural areas.",
-        cats: ["GM", "2A", "3A", "3B", "SC", "ST", "Cat1"], // Open to all
-        maxIncome: 400000, // 4 Lakhs (Higher limit for Engg students)
+        numericBenefit: 38400,
+        description: "Merit-cum-means private grant open to all categories in B.E./B.Tech programs with strong 2nd PUC scores.",
+        cats: ["GM", "2A", "3A", "3B", "Cat1", "SC", "ST"],
+        maxIncome: 400000,
         minMarks: 65,
+        gender: "Any",
         deadline: "Open Year-Round",
-        tag: "Private Grant"
+        portalUrl: "https://www.sitaramjindalfoundation.org/",
+        tag: "All Categories"
+      },
+      {
+        id: "ffe",
+        code: "FFE-IND",
+        name: "Foundation For Excellence (FFE) Engineering Grant",
+        provider: "Foundation For Excellence India Trust",
+        amount: "₹50,000 / yr + Mentorship",
+        numericBenefit: 50000,
+        description: "Supports high-achieving engineering students from low-income families with tuition, laptop support, and industry mentoring.",
+        cats: ["GM", "2A", "3A", "3B", "Cat1", "SC", "ST"],
+        maxIncome: 300000,
+        minMarks: 70,
+        gender: "Any",
+        deadline: "September – December",
+        portalUrl: "https://ffe.org/",
+        tag: "High Value + Mentors"
       },
       {
         id: "pragati",
+        code: "AICTE-PRG",
         name: "AICTE Pragati Scholarship for Girls",
-        provider: "AICTE / Govt. of India",
+        provider: "AICTE / Government of India",
         amount: "₹50,000 / yr for 4 years",
-        description: "Exclusive scholarship for meritorious girls admitted to AICTE approved colleges.",
-        cats: ["GM", "2A", "3A", "3B", "SC", "ST", "Cat1"], // Girls only
-        maxIncome: 800000, // 8 Lakhs
-        minMarks: 0, // Based on merit rank
-        deadline: "October – December",
+        numericBenefit: 50000,
+        description: "Dedicated national scholarship empowering female students admitted into AICTE-approved degree engineering colleges.",
+        cats: ["GM", "2A", "3A", "3B", "Cat1", "SC", "ST"],
+        maxIncome: 800000,
+        minMarks: 60,
+        gender: "Female",
+        deadline: "Oct – Dec (NSP Portal)",
+        portalUrl: "https://scholarships.gov.in/",
         tag: "Women in Tech"
       },
       {
         id: "minority",
-        name: "Post-Matric Scholarship for Minorities",
+        code: "NSP-MIN",
+        name: "National Minority Post-Matric Scholarship",
         provider: "Ministry of Minority Affairs",
-        amount: "Covers Admission & Tuition Fees",
-        description: "For students from Muslim, Christian, Sikh, Buddhist, Parsi, Jain communities.",
-        cats: ["Minority"], // Requires Minority Certificate
-        maxIncome: 200000, // 2 Lakhs
+        amount: "Up to ₹30,000 / yr",
+        numericBenefit: 30000,
+        description: "Tuition & maintenance support for Muslim, Christian, Sikh, Buddhist, Jain, and Parsi engineering students.",
+        cats: ["GM", "2A", "3A", "3B", "Cat1", "SC", "ST"],
+        maxIncome: 200000,
         minMarks: 50,
-        deadline: "September – November",
-        tag: "Central Govt. Aid"
+        gender: "Minority",
+        deadline: "Sep – Nov (NSP Portal)",
+        portalUrl: "https://scholarships.gov.in/",
+        tag: "Minority Aid"
       }
     ];
 
-    // MATCHING & RENDERING LOGIC
+    function switchTab(tab) {
+      ["matcher", "checklist"].forEach(t => {
+        document.getElementById("view-" + t).classList.toggle("hidden", t !== tab);
+        const btn = document.getElementById("tab-" + t);
+        btn.className = t === tab
+          ? "rounded-xl bg-white px-3.5 py-2 text-xs sm:text-sm font-bold text-indigo-600 shadow-xs transition"
+          : "rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-950 transition";
+      });
+    }
+
+    function applyPreset(cat, income, marks, gender) {
+      document.getElementById("schol-cat").value = cat;
+      document.getElementById("schol-income").value = income;
+      document.getElementById("schol-marks").value = marks;
+      document.getElementById("schol-gender").value = gender;
+      renderScholarships();
+    }
+
     function renderScholarships() {
-      // 1. Get User Inputs
-      const userCat = document.getElementById("schol-cat").value;
-      const userIncome = parseInt(document.getElementById("schol-income").value);
-      const userMarks = parseInt(document.getElementById("schol-marks").value) || 0;
+      const cat = document.getElementById("schol-cat").value;
+      const income = Number(document.getElementById("schol-income").value);
+      const marks = Number(document.getElementById("schol-marks").value) || 0;
+      const gender = document.getElementById("schol-gender").value;
 
-      // 2. Filter Dataset
       const matches = SCHOLARSHIPS.filter(s => {
-        // Check Category Match (SNQ is special, check its own logic, but for now assume everyone fits if income is right)
-        const catMatch = s.cats.includes(userCat);
-        // Check Income Match (User income must be <= Scholarship limit)
-        const incomeMatch = userIncome <= s.maxIncome;
-        // Check Marks Match
-        const marksMatch = userMarks >= s.minMarks;
-
-        return catMatch && incomeMatch && marksMatch;
+        const catOk = s.cats.includes(cat);
+        const incOk = income <= s.maxIncome;
+        const marksOk = marks >= s.minMarks;
+        const genderOk = s.gender === "Any" || s.gender === gender;
+        return catOk && incOk && marksOk && genderOk;
       });
 
-      // 3. Render the Grid
-      const gridEl = document.getElementById("scholarship-grid");
+      const maxAid = matches.reduce((sum, s) => sum + s.numericBenefit, 0);
+      document.getElementById("stat-count").textContent = matches.length;
+      document.getElementById("stat-max-aid").textContent = "₹" + maxAid.toLocaleString("en-IN") + "/yr";
+      document.getElementById("stat-snq").textContent = income <= 800000 ? "Eligible ✓" : "Over ₹8L";
+      document.getElementById("stat-ssp").textContent = (cat !== "GM" && income <= 250000) ? "Eligible ✓" : "Check Criteria";
+      document.getElementById("results-heading").textContent = `Eligible Scholarships (${matches.length})`;
+
+      const grid = document.getElementById("scholarship-grid");
       if (matches.length === 0) {
-        gridEl.innerHTML = `
-          <div class="md:col-span-2 rounded-2xl border border-dashed border-slate-300 py-12 px-6 text-center">
-            <svg class="mx-auto h-12 w-12 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-            <h3 class="mt-4 text-base font-semibold text-slate-700">No Direct Matches Found</h3>
-            <p class="mt-1.5 text-sm text-slate-600 max-w-md mx-auto">
-              Based on Category ${userCat}, Family Income ₹${(userIncome/100000).toFixed(1)}L, and ${userMarks}% marks, no programs in our current database match.
-              Check back soon as we add more private scholarships.
-            </p>
+        grid.innerHTML = `
+          <div class="md:col-span-2 rounded-3xl border border-dashed border-slate-300 bg-white/70 p-10 text-center">
+            <h3 class="text-base font-extrabold text-slate-900">No Direct Matches for This Combination</h3>
+            <p class="mt-1 text-xs text-slate-600">Try adjusting family income or selecting "Female Students" / "Minority Community" if applicable.</p>
           </div>
         `;
         return;
       }
 
-      gridEl.innerHTML = matches.map(s => `
-        <div class="schol-card rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs">
-          <div class="flex items-center justify-between gap-3">
-            <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700 border border-emerald-200">
-              ${s.tag}
-            </span>
-            <span class="text-xs font-medium text-slate-500">
-              Deadline: ${s.deadline}
-            </span>
+      grid.innerHTML = matches.map(s => `
+        <div class="schol-card glass-card flex flex-col justify-between rounded-3xl border border-slate-200/85 p-6 shadow-xs">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="font-mono-code rounded-lg bg-slate-900 px-2.5 py-0.5 text-xs font-bold text-white">${s.code}</span>
+                <span class="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-700">${s.tag}</span>
+              </div>
+              <span class="text-xs font-semibold text-slate-500">${s.deadline}</span>
+            </div>
+
+            <h3 class="mt-3 text-lg font-extrabold tracking-tight text-slate-950">${s.name}</h3>
+            <p class="text-xs font-semibold text-indigo-600">${s.provider}</p>
+
+            <div class="mt-4 rounded-2xl bg-indigo-50/80 p-4 ring-1 ring-indigo-100">
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600">Financial Benefit</p>
+              <p class="mt-0.5 text-base font-extrabold tabular-nums text-indigo-950">${s.amount}</p>
+            </div>
+
+            <p class="mt-3.5 text-xs leading-relaxed text-slate-700">${s.description}</p>
           </div>
-          <h3 class="mt-4 text-lg font-extrabold tracking-tight text-slate-950">
-            ${s.name}
-          </h3>
-          <p class="text-sm font-medium text-slate-600">
-            ${s.provider}
-          </p>
-          <div class="mt-5 rounded-xl bg-indigo-50/70 p-4 ring-1 ring-indigo-100/50">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">
-              Financial Benefit
-            </p>
-            <p class="mt-0.5 text-sm font-extrabold text-indigo-950 tabular-nums">
-              ${s.amount}
-            </p>
-          </div>
-          <p class="mt-4 text-sm leading-relaxed text-slate-700">
-            ${s.description}
-          </p>
-          <div class="mt-5 flex items-center justify-between gap-2 border-t border-slate-100 pt-4 text-xs font-medium text-slate-600">
-            <span>
-              Max Income: <strong class="text-slate-900">₹{(s.maxIncome / 100000).toFixed(1)} Lakhs</strong>
+
+          <div class="mt-5 flex items-center justify-between border-t border-slate-200/60 pt-3.5 text-xs">
+            <span class="font-semibold text-slate-600">
+              Income Limit: <strong class="text-slate-950">₹${(s.maxIncome / 100000).toFixed(1)}L</strong>
+              ${s.minMarks > 0 ? ` • Min: <strong class="text-slate-950">${s.minMarks}%</strong>` : ""}
             </span>
-            ${s.minMarks > 0 ? `<span>Min Marks: <strong class="text-slate-900 tabular-nums">${s.minMarks}%</strong></span>` : ''}
+            <a href="${s.portalUrl}" target="_blank" rel="noopener noreferrer"
+              class="font-extrabold text-indigo-600 hover:text-indigo-800">
+              Official Portal ↗
+            </a>
           </div>
         </div>
       `).join("");
     }
 
-    // Initialize on page load
     renderScholarships();
   </script>
 </body>
 </html>
-
