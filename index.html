@@ -234,7 +234,7 @@ function renderCatalog(){
  const cat=el("category").value, inc=Number(el("income").value), marks=Math.max(0,Math.min(100,Number(el("marks").value)||0)), special=el("special").value;
  const matches=scholarships.filter(s=>isMatch(s,cat,inc,marks,special));
  el("eligibleCount").textContent=matches.length;
- el("aidTotal").textContent=money(matches.reduce((sum,s)=>sum+s.benefit,0));
+ el("aidTotal").textContent = matches.length ? "Varies by scheme" : "—";
  el("snqStatus").textContent=inc<=2?"Potentially within limit":"Likely above limit";
  el("shownCount").textContent=matches.length;
  el("emptyState").classList.toggle("hidden",matches.length!==0);
