@@ -284,7 +284,8 @@ el("queryForm").addEventListener("submit",e=>{e.preventDefault();const msg=`Hell
 el("year").textContent=new Date().getFullYear();
 el("instagramLink").href=CONFIG.INSTAGRAM_URL;
 el("whatsappSupport").addEventListener("click",e=>{if(!CONFIG.TEAM_WHATSAPP){e.preventDefault();toast("Add your WhatsApp business number in CONFIG before publishing.")}else el("whatsappSupport").href="https://wa.me/"+CONFIG.TEAM_WHATSAPP});
-renderCatalog();updateCart();
+loadPublishedScholarships();
+  updateCart();
 </script>
 </body>
 </html>
