@@ -166,6 +166,39 @@
   </div>
 
   <script>
+    async function loadScholarshipStats() {
+  try {
+    const response = await fetch("/api/scholarships", {
+      credentials: "same-origin"
+    });
+
+    if (!response.ok) {
+      throw new Error("Unable to load scholarships");
+    }
+
+    const data = await response.json();
+
+    if (!data.success) {
+      throw new Error("Scholarship data unavailable");
+    }
+
+    const scholarships = data.scholarships || [];
+
+    const total = scholarships.length;
+
+    const published = scholarships.filter(
+      scholarship => scholarship.status === "published"
+    ).length;
+
+    document.getElementById("totalScholarships").textContent = total;
+
+    document.getElementById("publishedScholarships").textContent =
+      published;
+
+  } catch (error) {
+    console.error("Dashboard statistics error:", error);
+  }
+}
     async function verifyAdmin() {
       try {
         const response = await fetch("/api/auth/me", {
@@ -186,6 +219,7 @@
 
         document.getElementById("adminEmail").textContent =
           data.admin.email;
+        await loadScholarshipStats();
 
       } catch (error) {
         document.body.innerHTML =
