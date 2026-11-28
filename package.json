@@ -1,0 +1,9 @@
+
+{
+  "name": "vknow-scholarships-hub",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "mongoose": "^8.19.1"
+  }
+}
