@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Scholarship | VKnow Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-950 text-white min-h-screen">
+
+  <header class="bg-slate-900 border-b border-slate-800 px-6 py-5">
+    <div class="max-w-5xl mx-auto flex justify-between items-center">
+      <div>
+        <h1 class="text-xl font-bold text-blue-400">VKnow Admin</h1>
+        <p class="text-sm text-slate-400">Scholarship Management</p>
+      </div>
+      <a href="dashboard.html"
+         class="text-sm text-blue-400 hover:underline">
+        ← Dashboard
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto p-5 md:p-8">
+
+    <div class="mb-8">
+      <h2 class="text-3xl font-bold">Add New Scholarship</h2>
+      <p class="text-slate-400 mt-2">
+        Enter scholarship information and save it to MongoDB.
+      </p>
+    </div>
+
+    <form id="scholarshipForm"
+          class="bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8 space-y-6">
+
+      <div>
+        <label class="block text-sm font-medium mb-2">
+          Scholarship Title *
+        </label>
+        <input name="title" required maxlength="200"
+          placeholder="Example: National Scholarship Scheme"
+          class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 outline-none focus:border-blue-500">
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium mb-2">
+          Provider / Organization *
+        </label>
+        <input name="provider" required maxlength="200"
+          placeholder="Government / Foundation / Organization"
+          class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 outline-none focus:border-blue-500">
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium mb-2">
+          Scholarship Description *
+        </label>
+        <textarea name="description" required rows="5"
+          placeholder="Describe the scholarship and its benefits..."
+          class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 outline-none focus:border-blue-500"></textarea>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium mb-3">
+          Eligible Categories *
+        </label>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <label class="flex gap-2 items-center">
+            <input type="checkbox" name="categories" value="GM"> GM
+          </label>
+          <label class="flex gap-2 items-center">
+            <input type="checkbox" name="categories" value="OBC"> OBC
+          </label>
+          <label class="flex gap-2 items-center">
+            <input type="checkbox" name="categories" value="SC"> SC
+          </label>
+          <label class="flex gap-2 items-center">
+            <input type="checkbox" name="categories" value="ST"> ST
+          </label>
+          <label class="flex gap-2 items-center">
+            <input type="checkbox" name="categories" value="Minority"> Minority
+          </label>
+        </div>
+        <p class="text-xs text-slate-500 mt-2">
+          Select all categories eligible for this scholarship.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+        <div>
+          <label class="block text-sm font-medium mb-2">
+            Maximum Family Income (₹)
+          </label>
+          <input name="maxIncome" type="number" min="0" step="1"
+            value="0"
+            class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3">
+          <p class="text-xs text-slate-500 mt-1">
+            Enter 0 if there is no income limit.
+          </p>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium mb-2">
+            Minimum Marks (%)
+          </label>
+          <input name="minMarks" type="number" min="0" max="100"
+            step="0.01" value="0"
+            class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3">
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium mb-2">
+            Special Eligibility
+          </label>
+          <select name="special"
+            class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3">
+            <option value="all">All Eligible Students</option>
+            <option value="female">Female Students</option>
+            <option value="minority">Minority Students</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium mb-2">
+            Scholarship Amount
+          </label>
+          <input name="amount" maxlength="100"
+            placeholder="Example: ₹20,000 per year"
+            class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3">
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium mb-2">
+            Application Deadline
+          </label>
+          <input name="deadline" type="date"
+            class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3">
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium mb-2">
+            Official Application URL
+          </label>
+          <input name="applicationUrl" type="url" maxlength="1000"
+            placeholder="https://example.com/apply"
+            class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3">
+        </div>
+
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium mb-2">
+          Publication Status
+        </label>
+        <select name="status"
+          class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3">
+          <option value="draft">Save as Draft</option>
+          <option value="published">Publish Immediately</option>
+        </select>
+      </div>
+
+      <div id="message"
+           class="hidden rounded-lg p-4 text-sm"
+           role="status" aria-live="polite">
+      </div>
+
+      <div class="flex flex-wrap gap-3 pt-4 border-t border-slate-800">
+        <button type="submit" id="submitButton"
+          class="bg-blue-600 hover:bg-blue-700 px-7 py-3 rounded-lg font-semibold">
+          Save Scholarship
+        </button>
+
+        <button type="reset"
+          class="bg-slate-700 hover:bg-slate-600 px-7 py-3 rounded-lg">
+          Clear Form
+        </button>
+      </div>
+
+    </form>
+
+  </main>
+
+  <script>
+    const form = document.getElementById("scholarshipForm");
+    const message = document.getElementById("message");
+    const submitButton = document.getElementById("submitButton");
+
+    function showMessage(text, success) {
+      message.textContent = text;
+      message.className =
+        "rounded-lg p-4 text-sm " +
+        (success
+          ? "bg-green-900/40 text-green-300 border border-green-700"
+          : "bg-red-900/40 text-red-300 border border-red-700");
+    }
+
+    async function verifyAdmin() {
+      try {
+        const response = await fetch("/api/auth/me", {
+          credentials: "same-origin"
+        });
+
+        if (!response.ok) {
+          window.location.replace("/admin/");
+          return false;
+        }
+
+        const data = await response.json();
+
+        if (!data.success || !data.loggedIn) {
+          window.location.replace("/admin/");
+          return false;
+        }
+
+        return true;
+
+      } catch (error) {
+        showMessage("Unable to verify administrator session.", false);
+        return false;
+      }
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      if (!form.reportValidity()) return;
+
+      const authorized = await verifyAdmin();
+      if (!authorized) return;
+
+      const formData = new FormData(form);
+
+      const categories = formData.getAll("categories");
+
+      if (categories.length === 0) {
+        showMessage("Please select at least one eligible category.", false);
+        return;
+      }
+
+      const maxIncome = Number(formData.get("maxIncome"));
+      const minMarks = Number(formData.get("minMarks"));
+
+      if (
+        !Number.isFinite(maxIncome) ||
+        maxIncome < 0 ||
+        !Number.isFinite(minMarks) ||
+        minMarks < 0 ||
+        minMarks > 100
+      ) {
+        showMessage("Please enter valid income and marks values.", false);
+        return;
+      }
+
+      const scholarship = {
+        title: formData.get("title").trim(),
+        provider: formData.get("provider").trim(),
+        description: formData.get("description").trim(),
+        categories,
+        maxIncome,
+        minMarks,
+        special: formData.get("special"),
+        amount: formData.get("amount").trim() || "Not specified",
+        deadline: formData.get("deadline") || null,
+        applicationUrl: formData.get("applicationUrl").trim(),
+        status: formData.get("status")
+      };
+
+      submitButton.disabled = true;
+      submitButton.textContent = "Saving...";
+
+      try {
+        const response = await fetch("/api/scholarships", {
+          method: "POST",
+          credentials: "same-origin",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(scholarship)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+          throw new Error(data.message || "Unable to save scholarship.");
+        }
+
+        showMessage("Scholarship saved successfully!", true);
+        form.reset();
+
+      } catch (error) {
+        showMessage(error.message, false);
+
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "Save Scholarship";
+      }
+    });
+
+    verifyAdmin();
+  </script>
+
+</body>
+</html>
