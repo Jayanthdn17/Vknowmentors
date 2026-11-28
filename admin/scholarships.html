@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Scholarships | VKnow Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-950 text-white min-h-screen">
+
+  <header class="bg-slate-900 border-b border-slate-800 px-6 py-5">
+    <div class="max-w-6xl mx-auto flex justify-between items-center">
+      <div>
+        <h1 class="text-xl font-bold text-blue-400">VKnow Admin</h1>
+        <p class="text-sm text-slate-400">Scholarship Management</p>
+      </div>
+      <a href="dashboard.html" class="text-blue-400 hover:underline">
+        ← Dashboard
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto p-5 md:p-8">
+
+    <div class="flex flex-wrap justify-between items-center gap-4 mb-8">
+      <div>
+        <h2 class="text-3xl font-bold">Manage Scholarships</h2>
+        <p class="text-slate-400 mt-2">
+          View scholarships stored in your database.
+        </p>
+      </div>
+
+      <a href="add-scholarship.html"
+         class="bg-blue-600 hover:bg-blue-700 px-5 py-3 rounded-lg font-semibold">
+        + Add Scholarship
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+        <p class="text-slate-400 text-sm">Total Scholarships</p>
+        <h3 id="totalCount" class="text-3xl font-bold mt-2">—</h3>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+        <p class="text-slate-400 text-sm">Published</p>
+        <h3 id="publishedCount" class="text-3xl font-bold mt-2">—</h3>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+        <p class="text-slate-400 text-sm">Drafts</p>
+        <h3 id="draftCount" class="text-3xl font-bold mt-2">—</h3>
+      </div>
+
+    </div>
+
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+
+      <div class="flex flex-wrap justify-between items-center gap-3 mb-5">
+        <h3 class="text-xl font-semibold">All Scholarships</h3>
+
+        <button id="refreshButton"
+          class="bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded-lg">
+          ↻ Refresh
+        </button>
+      </div>
+
+      <div id="message" class="text-slate-400 text-sm mb-4">
+        Loading scholarships...
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left min-w-[650px]">
+          <thead>
+            <tr class="text-slate-400 text-sm border-b border-slate-700">
+              <th class="py-3 pr-4">Scholarship</th>
+              <th class="py-3 pr-4">Provider</th>
+              <th class="py-3 pr-4">Categories</th>
+              <th class="py-3 pr-4">Amount</th>
+              <th class="py-3 pr-4">Status</th>
+            </tr>
+          </thead>
+
+          <tbody id="scholarshipTable">
+            <tr>
+              <td colspan="5" class="py-6 text-center text-slate-400">
+                Loading...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+  </main>
+
+  <script>
+    const totalCount = document.getElementById("totalCount");
+    const publishedCount = document.getElementById("publishedCount");
+    const draftCount = document.getElementById("draftCount");
+    const table = document.getElementById("scholarshipTable");
+    const message = document.getElementById("message");
+    const refreshButton = document.getElementById("refreshButton");
+
+    async function loadScholarships() {
+      message.textContent = "Loading scholarships...";
+      refreshButton.disabled = true;
+
+      try {
+        const authResponse = await fetch("/api/auth/me", {
+          credentials: "same-origin"
+        });
+
+        if (!authResponse.ok) {
+          window.location.replace("/admin/");
+          return;
+        }
+
+        const authData = await authResponse.json();
+
+        if (!authData.success || !authData.loggedIn) {
+          window.location.replace("/admin/");
+          return;
+        }
+
+        const response = await fetch("/api/scholarships", {
+          credentials: "same-origin"
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+          throw new Error(data.message || "Unable to load scholarships.");
+        }
+
+        const scholarships = data.scholarships || [];
+
+        const published = scholarships.filter(
+          item => item.status === "published"
+        ).length;
+
+        const drafts = scholarships.filter(
+          item => item.status === "draft"
+        ).length;
+
+        totalCount.textContent = scholarships.length;
+        publishedCount.textContent = published;
+        draftCount.textContent = drafts;
+
+        table.replaceChildren();
+
+        if (scholarships.length === 0) {
+          const row = document.createElement("tr");
+          const cell = document.createElement("td");
+
+          cell.colSpan = 5;
+          cell.className = "py-8 text-center text-slate-400";
+          cell.textContent = "No scholarships found.";
+
+          row.appendChild(cell);
+          table.appendChild(row);
+        } else {
+          scholarships.forEach(item => {
+            const row = document.createElement("tr");
+            row.className = "border-b border-slate-800";
+
+            const values = [
+              item.title,
+              item.provider,
+              (item.categories || []).join(", "),
+              item.amount || "Not specified"
+            ];
+
+            values.forEach(value => {
+              const cell = document.createElement("td");
+              cell.className = "py-4 pr-4 text-sm";
+              cell.textContent = value;
+              row.appendChild(cell);
+            });
+
+            const statusCell = document.createElement("td");
+            statusCell.className = "py-4 pr-4";
+
+            const status = document.createElement("span");
+            status.className = item.status === "published"
+              ? "bg-green-900/50 text-green-300 px-3 py-1 rounded-full text-xs"
+              : "bg-yellow-900/50 text-yellow-300 px-3 py-1 rounded-full text-xs";
+
+            status.textContent = item.status || "draft";
+            statusCell.appendChild(status);
+            row.appendChild(statusCell);
+
+            table.appendChild(row);
+          });
+        }
+
+        message.textContent =
+          "Scholarships loaded successfully.";
+
+      } catch (error) {
+        message.textContent = error.message;
+        table.replaceChildren();
+
+        totalCount.textContent = "—";
+        publishedCount.textContent = "—";
+        draftCount.textContent = "—";
+
+      } finally {
+        refreshButton.disabled = false;
+      }
+    }
+
+    refreshButton.addEventListener("click", loadScholarships);
+
+    loadScholarships();
+  </script>
+
+</body>
+</html>
