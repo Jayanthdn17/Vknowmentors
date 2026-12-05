@@ -75,6 +75,7 @@ module.exports = async (req, res) => {
   "eligibilityDetails",
   "officialSource",
   "verifiedAt",
+  "documents",    
   "status"
 ];
     const submittedFields = Object.keys(body);
@@ -362,6 +363,29 @@ module.exports = async (req, res) => {
         scholarship.verifiedAt = date;
       }
     }
+
+    // Validate documents to prepare
+if ("documents" in body) {
+  if (
+    !Array.isArray(body.documents) ||
+    body.documents.length > 30 ||
+    !body.documents.every(
+      doc =>
+        typeof doc === "string" &&
+        doc.trim().length > 0 &&
+        doc.trim().length <= 100
+    )
+  ) {
+    return res.status(400).json({
+      success: false,
+      message: "Please provide valid document names."
+    });
+  }
+
+  scholarship.documents = body.documents.map(
+    doc => doc.trim()
+  );
+}
 
     
     if ("status" in body) {
