@@ -80,7 +80,17 @@ module.exports = async (req, res) => {
       amount: amount || "Not specified",
       deadline: deadline || null,
       applicationUrl: applicationUrl || "",
-      status: status === "published" ? "published" : "draft"
+
+academicYear: academicYear || "2026-27",
+courseLevel: Array.isArray(courseLevel) ? courseLevel : ["UG"],
+eligibleCourses: Array.isArray(eligibleCourses) ? eligibleCourses : [],
+gender: gender || "all",
+disabilityRequired: disabilityRequired === true,
+eligibilityDetails: eligibilityDetails || "",
+officialSource: officialSource || "",
+verifiedAt: verifiedAt || null,
+
+status: status === "published" ? "published" : "draft"
     });
 
     return res.status(201).json({
