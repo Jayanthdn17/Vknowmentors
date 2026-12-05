@@ -216,7 +216,18 @@ let cart = [];
       categories: item.categories || [],
       maxIncome: Number(item.maxIncome || 0) / 100000,
       minMarks: Number(item.minMarks || 0),
-      special: item.special || "all",
+            special: item.special || "all",
+
+      // Additional Eligibility Information
+      academicYear: item.academicYear || "2026-27",
+      courseLevel: item.courseLevel || [],
+      eligibleCourses: item.eligibleCourses || [],
+      gender: item.gender || "all",
+      disabilityRequired: item.disabilityRequired === true,
+      eligibilityDetails: item.eligibilityDetails || "",
+      officialSource: item.officialSource || "",
+      verifiedAt: item.verifiedAt || null,
+
       note: item.description || ""
     }));
 
@@ -240,37 +251,165 @@ function isMatch(s, category, income, marks, special){
   if(special==="minority" && s.special!=="minority") return false;
   return true;
 }
+
+
 function renderCatalog(){
- const cat=el("category").value, inc=Number(el("income").value), marks=Math.max(0,Math.min(100,Number(el("marks").value)||0)), special=el("special").value;
+ const cat=el("category").value;
+ const inc=Number(el("income").value);
+ const marks=Math.max(0,Math.min(100,Number(el("marks").value)||0));
+ const special=el("special").value;
+
  const matches=scholarships.filter(s=>isMatch(s,cat,inc,marks,special));
+
  el("eligibleCount").textContent=matches.length;
- el("aidTotal").textContent = matches.length ? "Varies by scheme" : "—";
+ el("aidTotal").textContent=matches.length?"Varies by scheme":"—";
  el("snqStatus").textContent=inc<=2?"Potentially within limit":"Likely above limit";
  el("shownCount").textContent=matches.length;
  el("emptyState").classList.toggle("hidden",matches.length!==0);
- el("catalog").innerHTML=matches.map(s=>`
+
+ // Safely display text received from the database
+ const safe=value=>String(value??"").replace(/[&<>"']/g,char=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[char]));
+
+ // Accept only valid HTTP/HTTPS links
+ const safeUrl=value=>{
+  try{
+   const url=new URL(value);
+   return ["http:","https:"].includes(url.protocol)?safe(url.href):"";
+  }catch{
+   return "";
+  }
+ };
+
+ el("catalog").innerHTML=matches.map(s=>{
+  const amount=s.amount && !Number.isNaN(Number(s.amount))
+   ?"₹"+Number(s.amount).toLocaleString("en-IN")
+   :(s.amount||"Not specified");
+
+  const courseLevels=(s.courseLevel||[]).map(safe).join(", ")||"Not specified";
+  const eligibleCourses=(s.eligibleCourses||[]).map(safe).join(", ")||"All eligible courses";
+  const categories=(s.categories||[]).map(safe).join(", ")||"Not specified";
+
+  const gender={
+   all:"All genders",
+   female:"Female students only",
+   male:"Male students only"
+  }[s.gender]||"Not specified";
+
+  const disability=s.disabilityRequired
+   ?"For students with disabilities"
+   :"No disability requirement specified";
+
+  const verified=s.verifiedAt
+   ?new Date(s.verifiedAt).toLocaleDateString("en-IN")
+   :"Not available";
+
+  const officialUrl=safeUrl(s.officialSource);
+  const applicationUrl=safeUrl(s.url);
+
+  return `
   <article class="card p-5 sm:p-6 flex flex-col hover:-translate-y-1 transition duration-200">
-   <div class="flex items-start justify-between gap-2"><span class="pill bg-indigo-50 text-indigo-700 mono">${s.code}</span><span class="pill bg-slate-100 text-slate-600">${s.tag}</span></div>
-   <div class="mt-5"><h3 class="text-lg font-extrabold tracking-tight">${s.title}</h3><p class="text-xs text-slate-500 mt-1">${s.provider}</p></div>
+
+   <div class="flex items-start justify-between gap-2">
+    <span class="pill bg-indigo-50 text-indigo-700 mono">${safe(s.code)}</span>
+    <span class="pill bg-slate-100 text-slate-600">${safe(s.tag)}</span>
+   </div>
+
+   <div class="mt-5">
+    <h3 class="text-lg font-extrabold tracking-tight">${safe(s.title)}</h3>
+    <p class="text-xs text-slate-500 mt-1">${safe(s.provider)}</p>
+   </div>
+
    <div class="rounded-2xl bg-gradient-to-br from-indigo-50 to-violet-50 p-4 mt-5">
-  <div class="text-[9px] font-extrabold tracking-widest text-indigo-600">
-    SCHOLARSHIP AMOUNT
-  </div>
-  <div class="text-2xl font-extrabold text-slate-950 mt-1">
-    ${s.amount && !Number.isNaN(Number(s.amount))
-      ? "₹" + Number(s.amount).toLocaleString("en-IN")
-      : (s.amount || "Not specified")}
-  </div>
-  <div class="text-[10px] text-slate-500 mt-1">
-    Check the official notification for details.
-  </div>
-</div>
-   <div class="mt-4 flex gap-2 items-start text-xs"><span class="text-slate-400">◷</span><span><b>Deadline:</b> ${s.deadline}</span></div>
-   <div class="mt-4"><div class="text-[9px] font-extrabold tracking-widest text-slate-400 mb-2">DOCUMENTS TO PREPARE</div><div class="flex flex-wrap gap-1.5">${s.docs.map(d=>`<span class="pill bg-slate-100 text-slate-600">${d}</span>`).join("")}</div></div>
-   <p class="text-[10px] leading-5 text-slate-500 mt-4">${s.note}</p>
-   <div class="mt-auto pt-5 grid grid-cols-1 gap-2"><a class="btn btn-secondary w-full" href="${s.url}" target="_blank" rel="noopener noreferrer">Apply Free on Official Portal ↗</a><button class="btn btn-primary w-full" onclick="addToCart('${s.id}')">Apply via VKnow • ${money(s.fee)}</button></div>
-  </article>`).join("");
+    <div class="text-[9px] font-extrabold tracking-widest text-indigo-600">
+     SCHOLARSHIP AMOUNT
+    </div>
+    <div class="text-2xl font-extrabold text-slate-950 mt-1">
+     ${safe(amount)}
+    </div>
+    <div class="text-[10px] text-slate-500 mt-1">
+     Check the official notification for details.
+    </div>
+   </div>
+
+   <div class="mt-4 flex gap-2 items-start text-xs">
+    <span class="text-slate-400">◷</span>
+    <span><b>Deadline:</b> ${safe(s.deadline)}</span>
+   </div>
+
+   <div class="mt-5 rounded-xl border border-slate-200 p-4">
+    <h4 class="text-xs font-extrabold text-slate-800 mb-3">
+     ELIGIBILITY DETAILS
+    </h4>
+
+    <div class="space-y-2 text-xs text-slate-600">
+     <p><b>Academic year:</b> ${safe(s.academicYear||"2026-27")}</p>
+     <p><b>Course level:</b> ${courseLevels}</p>
+     <p><b>Eligible courses:</b> ${eligibleCourses}</p>
+     <p><b>Categories:</b> ${categories}</p>
+     <p><b>Gender:</b> ${safe(gender)}</p>
+     <p><b>Disability:</b> ${safe(disability)}</p>
+    </div>
+   </div>
+
+   ${s.eligibilityDetails?`
+    <div class="mt-4">
+     <h4 class="text-[9px] font-extrabold tracking-widest text-slate-400 mb-1">
+      ADDITIONAL ELIGIBILITY INFORMATION
+     </h4>
+     <p class="text-xs leading-5 text-slate-600">${safe(s.eligibilityDetails)}</p>
+    </div>
+   `:""}
+
+   <div class="mt-4">
+    <div class="text-[9px] font-extrabold tracking-widest text-slate-400 mb-2">
+     DOCUMENTS TO PREPARE
+    </div>
+    <div class="flex flex-wrap gap-1.5">
+     ${(s.docs||[]).map(d=>`<span class="pill bg-slate-100 text-slate-600">${safe(d)}</span>`).join("")}
+    </div>
+   </div>
+
+   <p class="text-[10px] leading-5 text-slate-500 mt-4">${safe(s.note)}</p>
+
+   <div class="mt-4 text-[10px] text-slate-500">
+    <b>Last verified:</b> ${safe(verified)}
+   </div>
+
+   ${officialUrl?`
+    <a class="text-xs text-indigo-700 font-bold mt-3 underline"
+       href="${officialUrl}" target="_blank" rel="noopener noreferrer">
+     View Official Scholarship Source ↗
+    </a>
+   `:""}
+
+   <div class="mt-auto pt-5 grid grid-cols-1 gap-2">
+    ${applicationUrl?`
+     <a class="btn btn-secondary w-full"
+        href="${applicationUrl}" target="_blank" rel="noopener noreferrer">
+      Apply Free on Official Portal ↗
+     </a>
+    `:`
+     <span class="text-center text-xs text-slate-400 py-2">
+      Official application link not available
+     </span>
+    `}
+
+    <button class="btn btn-primary w-full"
+     onclick="addToCart('${safe(s.id)}')">
+     Apply via VKnow • ${safe(money(s.fee))}
+    </button>
+   </div>
+
+  </article>`;
+ }).join("");
 }
+  
 function resetFilters(){el("category").value="GM";el("income").value="2";el("marks").value="90";el("special").value="all";renderCatalog()}
 function addToCart(id){if(cart.some(x=>x.id===id)){toast("This scheme is already in your basket.");return}cart.push(scholarships.find(s=>s.id===id));updateCart();openCart();toast("Added to your application basket.")}
 function removeFromCart(id){cart=cart.filter(x=>x.id!==id);updateCart()}
