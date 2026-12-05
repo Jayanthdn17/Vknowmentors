@@ -56,6 +56,47 @@ const scholarshipSchema = new mongoose.Schema(
       default: ""
     },
 
+    academicYear: {
+  type: String,
+  default: "2026-27"
+},
+
+courseLevel: {
+  type: [String],
+  default: ["UG"]
+},
+
+eligibleCourses: {
+  type: [String],
+  default: []
+},
+
+gender: {
+  type: String,
+  enum: ["all", "female", "male"],
+  default: "all"
+},
+
+disabilityRequired: {
+  type: Boolean,
+  default: false
+},
+
+eligibilityDetails: {
+  type: String,
+  default: ""
+},
+
+officialSource: {
+  type: String,
+  default: ""
+},
+
+verifiedAt: {
+  type: Date,
+  default: null
+},
+
     status: {
       type: String,
       enum: ["draft", "published"],
