@@ -414,9 +414,14 @@
           form.elements.officialSource.value.trim(),
 
         verifiedAt:
-          form.elements.verifiedAt.value || null,
+  form.elements.verifiedAt.value || null,
 
-        status: form.elements.status.value
+documents: form.elements.documents.value
+  .split(",")
+  .map(doc => doc.trim())
+  .filter(Boolean),
+
+status: form.elements.status.value
       };
 
       saveButton.disabled = true;
