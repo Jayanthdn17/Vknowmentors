@@ -57,19 +57,26 @@ module.exports = async (req, res) => {
     const body = req.body || {};
 
     const allowedFields = [
-      "title",
-      "provider",
-      "description",
-      "categories",
-      "maxIncome",
-      "minMarks",
-      "special",
-      "amount",
-      "deadline",
-      "applicationUrl",
-      "status"
-    ];
-
+  "title",
+  "provider",
+  "description",
+  "categories",
+  "maxIncome",
+  "minMarks",
+  "special",
+  "amount",
+  "deadline",
+  "applicationUrl",
+  "academicYear",
+  "courseLevel",
+  "eligibleCourses",
+  "gender",
+  "disabilityRequired",
+  "eligibilityDetails",
+  "officialSource",
+  "verifiedAt",
+  "status"
+];
     const submittedFields = Object.keys(body);
 
     if (submittedFields.length === 0) {
@@ -227,6 +234,136 @@ module.exports = async (req, res) => {
       scholarship.applicationUrl = url;
     }
 
+        // Validate academic year
+    if ("academicYear" in body) {
+      if (
+        typeof body.academicYear !== "string" ||
+        !/^\d{4}-\d{2}$/.test(body.academicYear)
+      ) {
+        return res.status(400).json({
+          success: false,
+          message: "Invalid academic year format. Use YYYY-YY."
+        });
+      }
+      scholarship.academicYear = body.academicYear;
+    }
+
+    // Validate course level
+    if ("courseLevel" in body) {
+      const allowedLevels = ["Diploma", "UG", "PG"];
+
+      if (
+        !Array.isArray(body.courseLevel) ||
+        body.courseLevel.length === 0 ||
+        !body.courseLevel.every(level => allowedLevels.includes(level))
+      ) {
+        return res.status(400).json({
+          success: false,
+          message: "Please provide valid course levels."
+        });
+      }
+      scholarship.courseLevel = body.courseLevel;
+    }
+
+    // Validate eligible courses
+    if ("eligibleCourses" in body) {
+      if (
+        !Array.isArray(body.eligibleCourses) ||
+        !body.eligibleCourses.every(
+          course => typeof course === "string" && course.trim().length > 0
+        )
+      ) {
+        return res.status(400).json({
+          success: false,
+          message: "Please provide valid eligible courses."
+        });
+      }
+      scholarship.eligibleCourses = body.eligibleCourses.map(
+        course => course.trim()
+      );
+    }
+
+    // Validate gender
+    if ("gender" in body) {
+      if (!["all", "female", "male"].includes(body.gender)) {
+        return res.status(400).json({
+          success: false,
+          message: "Invalid gender eligibility."
+        });
+      }
+      scholarship.gender = body.gender;
+    }
+
+    // Validate disability requirement
+    if ("disabilityRequired" in body) {
+      if (typeof body.disabilityRequired !== "boolean") {
+        return res.status(400).json({
+          success: false,
+          message: "Disability requirement must be true or false."
+        });
+      }
+      scholarship.disabilityRequired = body.disabilityRequired;
+    }
+
+    // Validate eligibility details
+    if ("eligibilityDetails" in body) {
+      if (typeof body.eligibilityDetails !== "string") {
+        return res.status(400).json({
+          success: false,
+          message: "Eligibility details must be text."
+        });
+      }
+      scholarship.eligibilityDetails = body.eligibilityDetails.trim();
+    }
+
+    // Validate official source URL
+    if ("officialSource" in body) {
+      if (typeof body.officialSource !== "string") {
+        return res.status(400).json({
+          success: false,
+          message: "Official source must be text."
+        });
+      }
+
+      const source = body.officialSource.trim();
+
+      if (source) {
+        try {
+          const parsedUrl = new URL(source);
+
+          if (!["http:", "https:"].includes(parsedUrl.protocol)) {
+            throw new Error("Invalid URL");
+          }
+        } catch {
+          return res.status(400).json({
+            success: false,
+            message: "Please enter a valid official source URL."
+          });
+        }
+      }
+
+      scholarship.officialSource = source;
+    }
+
+    // Validate verification date
+    if ("verifiedAt" in body) {
+      if (body.verifiedAt === null || body.verifiedAt === "") {
+        scholarship.verifiedAt = null;
+      } else {
+        const date = new Date(body.verifiedAt);
+
+        if (Number.isNaN(date.getTime())) {
+          return res.status(400).json({
+            success: false,
+            message: "Invalid verification date."
+          });
+        }
+
+        scholarship.verifiedAt = date;
+      }
+    }
+
+    
     if ("status" in body) {
       if (!allowedStatus.includes(body.status)) {
         return res.status(400).json({
