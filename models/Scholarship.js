@@ -97,6 +97,11 @@ verifiedAt: {
   default: null
 },
 
+ documents: {
+  type: [String],
+  default: []
+},   
+
     status: {
       type: String,
       enum: ["draft", "published"],
