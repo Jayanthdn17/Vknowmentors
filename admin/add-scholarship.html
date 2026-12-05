@@ -341,18 +341,31 @@
       }
 
       const scholarship = {
-        title: formData.get("title").trim(),
-        provider: formData.get("provider").trim(),
-        description: formData.get("description").trim(),
-        categories,
-        maxIncome,
-        minMarks,
-        special: formData.get("special"),
-        amount: formData.get("amount").trim() || "Not specified",
-        deadline: formData.get("deadline") || null,
-        applicationUrl: formData.get("applicationUrl").trim(),
-        status: formData.get("status")
-      };
+  title: formData.get("title").trim(),
+  provider: formData.get("provider").trim(),
+  description: formData.get("description").trim(),
+  categories,
+  maxIncome,
+  minMarks,
+  special: formData.get("special"),
+  amount: formData.get("amount").trim() || "Not specified",
+  deadline: formData.get("deadline") || null,
+  applicationUrl: formData.get("applicationUrl").trim(),
+  status: formData.get("status"),
+
+  // Additional Eligibility Information
+  academicYear: formData.get("academicYear").trim() || "2026-27",
+  courseLevel: formData.getAll("courseLevel"),
+  eligibleCourses: formData.get("eligibleCourses")
+    .split(",")
+    .map(course => course.trim())
+    .filter(Boolean),
+  gender: formData.get("gender"),
+  disabilityRequired: formData.get("disabilityRequired") === "on",
+  eligibilityDetails: formData.get("eligibilityDetails").trim(),
+  officialSource: formData.get("officialSource").trim(),
+  verifiedAt: formData.get("verifiedAt") || null
+};
 
       submitButton.disabled = true;
       submitButton.textContent = "Saving...";
