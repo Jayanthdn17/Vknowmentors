@@ -192,6 +192,22 @@
             class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3">
         </div>
 
+       
+<div>
+  <label class="block text-sm font-medium mb-2">
+    Documents to Prepare
+  </label>
+
+  <textarea name="documents" rows="4"
+    placeholder="Aadhaar Card, Income Certificate, Caste Certificate, Marks Card, Bank Passbook"
+    class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3"></textarea>
+
+  <p class="text-xs text-slate-500 mt-1">
+    Enter document names separated by commas.
+  </p>
+</div>
+
+
       </div>
         <select name="status"
           class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3">
@@ -309,6 +325,8 @@
         form.elements.verifiedAt.value = scholarship.verifiedAt
           ? new Date(scholarship.verifiedAt).toISOString().slice(0, 10)
           : "";
+
+       form.elements.documents.value = (scholarship.documents || []).join(", ");
        
         form.elements.status.value = scholarship.status || "draft";
 
