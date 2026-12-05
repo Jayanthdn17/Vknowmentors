@@ -351,7 +351,7 @@
         return;
       }
 
-      const scholarship = {
+            const scholarship = {
         title: form.elements.title.value.trim(),
         provider: form.elements.provider.value.trim(),
         description: form.elements.description.value.trim(),
@@ -362,6 +362,33 @@
         amount: form.elements.amount.value.trim() || "Not specified",
         deadline: form.elements.deadline.value || null,
         applicationUrl: form.elements.applicationUrl.value.trim(),
+
+        // Additional Eligibility Information
+        academicYear: form.elements.academicYear.value.trim() || "2026-27",
+
+        courseLevel: Array.from(
+          form.querySelectorAll('input[name="courseLevel"]:checked')
+        ).map(input => input.value),
+
+        eligibleCourses: form.elements.eligibleCourses.value
+          .split(",")
+          .map(course => course.trim())
+          .filter(Boolean),
+
+        gender: form.elements.gender.value,
+
+        disabilityRequired:
+          form.elements.disabilityRequired.checked,
+
+        eligibilityDetails:
+          form.elements.eligibilityDetails.value.trim(),
+
+        officialSource:
+          form.elements.officialSource.value.trim(),
+
+        verifiedAt:
+          form.elements.verifiedAt.value || null,
+
         status: form.elements.status.value
       };
 
