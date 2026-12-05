@@ -326,6 +326,14 @@
         return;
       }
 
+      const courseLevels = formData.getAll("courseLevel");
+
+if (courseLevels.length === 0) {
+  showMessage("Select at least one course level.", false);
+  return;
+}
+
+      
       const maxIncome = Number(formData.get("maxIncome"));
       const minMarks = Number(formData.get("minMarks"));
 
