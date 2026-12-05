@@ -55,6 +55,7 @@ module.exports = async (req, res) => {
   eligibilityDetails,
   officialSource,
   verifiedAt,
+  documents,    
   status
 } = req.body || {};
 
@@ -257,6 +258,9 @@ disabilityRequired: disabilityRequired === true,
 eligibilityDetails: eligibilityDetails || "",
 officialSource: officialSource || "",
 verifiedAt: verifiedAt || null,
+documents: Array.isArray(documents)
+  ? documents.filter(doc => typeof doc === "string" && doc.trim()).map(doc => doc.trim())
+  : [],      
 
 status: status === "published" ? "published" : "draft"
     });
