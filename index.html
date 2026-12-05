@@ -211,7 +211,7 @@ let cart = [];
         ? new Date(item.deadline).toLocaleDateString("en-IN")
         : "Not specified",
       fee: CONFIG.SINGLE_FILING_FEE,
-      docs: [],
+      docs: item.documents || [],
       url: item.applicationUrl || "",
       categories: item.categories || [],
       maxIncome: Number(item.maxIncome || 0) / 100000,
