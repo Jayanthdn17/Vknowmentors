@@ -37,18 +37,26 @@ module.exports = async (req, res) => {
 
     // POST: Create a new scholarship
     const {
-      title,
-      provider,
-      description,
-      categories,
-      maxIncome,
-      minMarks,
-      special,
-      amount,
-      deadline,
-      applicationUrl,
-      status
-    } = req.body || {};
+  title,
+  provider,
+  description,
+  categories,
+  maxIncome,
+  minMarks,
+  special,
+  amount,
+  deadline,
+  applicationUrl,
+  academicYear,
+  courseLevel,
+  eligibleCourses,
+  gender,
+  disabilityRequired,
+  eligibilityDetails,
+  officialSource,
+  verifiedAt,
+  status
+} = req.body || {};
 
     if (
       !title?.trim() ||
