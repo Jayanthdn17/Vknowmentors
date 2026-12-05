@@ -281,6 +281,35 @@
           : "";
 
         form.elements.applicationUrl.value = scholarship.applicationUrl || "";
+
+               // Load Additional Eligibility Information
+        form.elements.academicYear.value =
+          scholarship.academicYear || "2026-27";
+
+        const courseLevels = scholarship.courseLevel || ["UG"];
+
+        form.querySelectorAll('input[name="courseLevel"]').forEach(input => {
+          input.checked = courseLevels.includes(input.value);
+        });
+
+        form.elements.eligibleCourses.value =
+          (scholarship.eligibleCourses || []).join(", ");
+
+        form.elements.gender.value = scholarship.gender || "all";
+
+        form.elements.disabilityRequired.checked =
+          scholarship.disabilityRequired === true;
+
+        form.elements.eligibilityDetails.value =
+          scholarship.eligibilityDetails || "";
+
+        form.elements.officialSource.value =
+          scholarship.officialSource || "";
+
+        form.elements.verifiedAt.value = scholarship.verifiedAt
+          ? new Date(scholarship.verifiedAt).toISOString().slice(0, 10)
+          : "";
+       
         form.elements.status.value = scholarship.status || "draft";
 
         const categories = scholarship.categories || [];
