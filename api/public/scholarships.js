@@ -17,7 +17,7 @@ module.exports = async (req, res) => {
       status: "published"
     })
       .select(
-        "title provider description categories maxIncome minMarks special amount deadline applicationUrl academicYear courseLevel eligibleCourses gender disabilityRequired eligibilityDetails officialSource verifiedAt"
+        "title provider description categories maxIncome minMarks special amount deadline applicationUrl academicYear courseLevel eligibleCourses gender disabilityRequired eligibilityDetails officialSource verifiedAt documents"
       )
       .sort({ createdAt: -1 })
       .lean();
