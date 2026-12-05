@@ -340,6 +340,15 @@
         return;
       }
 
+            const selectedCourseLevels = form.querySelectorAll(
+        'input[name="courseLevel"]:checked'
+      );
+
+      if (selectedCourseLevels.length === 0) {
+        showMessage("Select at least one course level.", false);
+        return;
+      }
+     
       const maxIncome = Number(form.elements.maxIncome.value);
       const minMarks = Number(form.elements.minMarks.value);
 
