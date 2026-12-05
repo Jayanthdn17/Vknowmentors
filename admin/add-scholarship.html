@@ -237,6 +237,22 @@
 
       </div>
 
+        
+<div>
+  <label class="block text-sm font-medium mb-2">
+    Documents to Prepare
+  </label>
+
+  <textarea name="documents" rows="4"
+    placeholder="Aadhaar Card, Income Certificate, Caste Certificate, Marks Card, Bank Passbook"
+    class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3"></textarea>
+
+  <p class="text-xs text-slate-500 mt-1">
+    Enter document names separated by commas.
+  </p>
+</div>
+
+
       <div>
         <label class="block text-sm font-medium mb-2">
           Publication Status
@@ -372,7 +388,12 @@ if (courseLevels.length === 0) {
   disabilityRequired: formData.get("disabilityRequired") === "on",
   eligibilityDetails: formData.get("eligibilityDetails").trim(),
   officialSource: formData.get("officialSource").trim(),
-  verifiedAt: formData.get("verifiedAt") || null
+  verifiedAt: formData.get("verifiedAt") || null,
+
+documents: formData.get("documents")
+  .split(",")
+  .map(doc => doc.trim())
+  .filter(Boolean)
 };
 
       submitButton.disabled = true;
